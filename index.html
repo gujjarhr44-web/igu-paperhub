@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGU Meerpur UG PaperHub — Previous Year Question Papers</title>
+  <meta name="description" content="Indira Gandhi University (IGU) Meerpur, Rewari UG (NEP 2020) previous year question papers for B.Sc (Physical & Life Science), B.A, B.Com, BCA, and BBA with Major & Minor subjects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Tri-Color Top Identity Bar (Blue / Yellow / Red) -->
+  <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <!-- Top Fixed Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <button class="brand" id="navBrand" type="button" aria-label="Go to Home">
+        <span class="brand-icon neu-raised-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="collegeNameNav">IGU UG PaperHub</strong>
+          <small id="collegeTagNav">Meerpur, Rewari • NEP 2020</small>
+        </span>
+      </button>
+
+      <!-- Sliding Navigation Pill (Desktop top / Mobile fixed bottom dock) -->
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <span class="nav-slider" id="navSlider" aria-hidden="true"></span>
+        <button class="nav-link active" id="navHomeBtn" data-tab="home" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-link" id="navCoursesBtn" data-tab="courses" type="button">
+          <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span>Courses</span>
+        </button>
+        <button class="nav-link admin-nav-btn" id="navAdminBtn" data-tab="admin" type="button" title="Admin Login, Approvals & Contact Us">
+          <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Admin</span>
+          <span class="badge-dot hidden" id="pendingBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-red btn-sm" id="navUploadBtn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Upload</span>
+        </button>
+        <button class="icon-btn neu-raised-sm" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content container">
+    <!-- ==================== VIEW 1: HOME / IGU UG COURSES ==================== -->
+    <section class="view active" id="viewHome" aria-label="IGU UG Courses Home">
+      <div class="hero neu-raised">
+        <div class="hero-accent-line" aria-hidden="true"></div>
+        <div class="hero-pill neu-inset-sm">
+          <span class="tri-dots" aria-hidden="true">
+            <span class="dot-blue"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-red"></span>
+          </span>
+          <span>IGU Meerpur, Rewari • UG (NEP 2020) Archive</span>
+        </div>
+        <h1>Previous Year Question Papers — <span class="text-gradient">IGU UG Portal</span></h1>
+        <p class="hero-sub">Apna UG course chunein, class/stream select karein (jaise <strong>B.Sc → Physical Science / Life Science</strong>), aur semester-wise <strong>Major / Minor</strong> subjects ke papers dekhein. Agar koi course/class/subject na ho to request bhej sakte hain.</p>
+
+        <div class="search-wrap">
+          <div class="search-box neu-inset">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" id="globalSearchInput" placeholder="Search course, stream, Major/Minor subject ya code (e.g. Physics, Botany, B.Sc, 2024)..." autocomplete="off" />
+            <button class="search-clear hidden" id="globalSearchClear" type="button" aria-label="Clear search">✕</button>
+          </div>
+          <div class="search-results neu-raised hidden" id="globalSearchResults" role="listbox"></div>
+        </div>
+
+        <div class="hero-stats" id="heroStats">
+          <div class="stat-chip neu-raised-sm stat-blue">
+            <strong id="statCourses">5</strong>
+            <span>UG Courses</span>
+          </div>
+          <div class="stat-chip neu-raised-sm stat-yellow">
+            <strong id="statStreams">0</strong>
+            <span>Classes / Streams</span>
+          </div>
+          <div class="stat-chip neu-raised-sm stat-red">
+            <strong id="statSubjects">0</strong>
+            <span>Subjects</span>
+          </div>
+          <div class="stat-chip neu-raised-sm stat-blue">
+            <strong id="statPapers">0</strong>
+            <span>Papers</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-block" id="coursesSection">
+        <div class="section-head">
+          <div>
+            <h2>Apna IGU UG Course Select Karein</h2>
+            <p class="muted">Course chunein, delete request bhejein, ya last card se naya course add karein (Admin approval ke baad live hoga)</p>
+          </div>
+        </div>
+        <div class="courses-grid" id="coursesGrid"></div>
+      </section>
+
+      <section class="cta-banner neu-raised">
+        <div class="cta-text">
+          <h3>Kya aapke paas IGU ke purane question papers hain?</h3>
+          <p class="muted">Major, Minor ya MDC/SEC paper ki clear photo upload karke apne juniors ki madad karein!</p>
+        </div>
+        <button class="btn btn-red btn-lg" id="homeUploadCta" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Upload Question Paper</span>
+        </button>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: COURSE -> STREAMS / CLASSES ==================== -->
+    <section class="view" id="viewCourse" aria-label="Course Streams">
+      <nav class="breadcrumbs" id="courseBreadcrumbs" aria-label="Breadcrumb"></nav>
+
+      <div class="page-header neu-raised">
+        <div class="page-header-left">
+          <div class="course-big-icon neu-inset-sm" id="courseHeaderIcon" aria-hidden="true"></div>
+          <div>
+            <h1 id="courseHeaderTitle">Course</h1>
+            <p class="muted" id="courseHeaderMeta">Classes / Streams</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-soft btn-sm" id="courseAddStreamBtn" type="button">+ Add Class</button>
+          <button class="btn btn-red btn-sm" id="courseUploadBtn" type="button">+ Upload Paper</button>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-bottom:14px">
+        <div>
+          <h2>Apni Class / Stream Select Karein</h2>
+          <p class="muted">Stream select karein, ya zarurat ho to nayi class add / delete request bhejein</p>
+        </div>
+      </div>
+
+      <div class="streams-grid" id="streamsGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: STREAM -> CLEAN SEPARATED SUBJECTS MENU ==================== -->
+    <section class="view" id="viewStream" aria-label="Stream Subjects">
+      <nav class="breadcrumbs" id="streamBreadcrumbs" aria-label="Breadcrumb"></nav>
+
+      <div class="page-header neu-raised">
+        <div class="page-header-left">
+          <div class="course-big-icon neu-inset-sm" id="streamHeaderIcon" aria-hidden="true"></div>
+          <div>
+            <h1 id="streamHeaderTitle">Stream Name</h1>
+            <p class="muted" id="streamHeaderMeta">Choose Semester &amp; Subject Category</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-soft btn-sm" id="streamAddSubjectBtn" type="button">+ Add Subject</button>
+          <button class="btn btn-red btn-sm" id="streamUploadBtn" type="button">+ Upload Paper</button>
+        </div>
+      </div>
+
+      <!-- STEP 1: Dedicated Semester Bar (NO "All Sem" option!) -->
+      <div class="step-panel neu-raised-sm">
+        <div class="step-panel-head">
+          <span class="step-badge step-blue">1</span>
+          <strong>Semester Select Karein</strong>
+          <span class="muted small" id="streamSemCountHint"></span>
+        </div>
+        <div class="semester-strip" id="semesterFilterPills" role="tablist" aria-label="Select semester"></div>
+      </div>
+
+      <!-- STEP 2: Dedicated Category Tabs (NO "All Subjects" option!) -->
+      <div class="step-panel neu-raised-sm">
+        <div class="step-panel-head">
+          <span class="step-badge step-yellow">2</span>
+          <strong>Subject Category Chunein</strong>
+        </div>
+        <div class="category-tabs" id="categoryFilterPills" role="tablist" aria-label="Select subject category"></div>
+      </div>
+
+      <!-- Active Selection Summary + Search -->
+      <div class="selection-bar">
+        <div class="active-selection-label" id="activeSelectionLabel">
+          Showing: <strong>Sem 1</strong> • <strong>Major</strong>
+        </div>
+        <div class="search-box neu-inset search-box-sm">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="subjectSearchInput" placeholder="Is semester/category mein search karein..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="subjects-grid" id="subjectsGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: SUBJECT -> PAPERS ==================== -->
+    <section class="view" id="viewSubject" aria-label="Subject Previous Papers">
+      <nav class="breadcrumbs" id="subjectBreadcrumbs" aria-label="Breadcrumb"></nav>
+
+      <div class="page-header neu-raised">
+        <div class="page-header-left">
+          <div class="course-big-icon neu-inset-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="subjectHeaderTitle">Subject Name</h1>
+            <p class="muted" id="subjectHeaderMeta">Category • Code • Semester</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-danger btn-sm" id="subjectDeleteReqBtn" type="button" title="Delete this subject">🗑 Delete Req</button>
+          <button class="btn btn-red btn-sm" id="subjectUploadBtn" type="button">+ Upload Paper</button>
+        </div>
+      </div>
+
+      <div class="filter-bar neu-raised-sm">
+        <div class="filter-row">
+          <span class="filter-label">Exam Year:</span>
+          <div class="pill-group" id="yearFilterPills"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Exam Type:</span>
+          <div class="pill-group" id="typeFilterPills"></div>
+        </div>
+      </div>
+
+      <div class="papers-grid" id="papersGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-card neu-raised-sm">
+      <div>
+        <strong id="footerCollegeName">Indira Gandhi University, Meerpur (Rewari)</strong>
+        <p class="muted small">NEP 2020 UG Portal. Sabhi add/delete requests 3 authorized Admins ke approval ke baad save hoti hain (abhi local IndexedDB demo storage mein — live multi-device backend connect karne ke liye Firebase/Supabase ready hai).</p>
+      </div>
+      <div class="footer-links">
+        <button class="link-btn" id="footerHomeBtn" type="button">Courses</button>
+        <button class="link-btn" id="footerUploadBtn" type="button">Upload Paper</button>
+        <button class="link-btn" id="footerContactBtn" type="button">Contact Us</button>
+        <button class="link-btn" id="footerAdminBtn" type="button">Admin Panel</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: FULL-SCREEN IMAGE VIEWER ==================== -->
+  <div class="modal-backdrop viewer-backdrop hidden" id="viewerModal" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="viewer-shell neu-raised">
+      <div class="viewer-header">
+        <div>
+          <h2 id="viewerTitle">Paper Viewer</h2>
+          <p class="muted small" id="viewerMeta">Page 1 of 1</p>
+        </div>
+        <button class="icon-btn neu-raised-sm" id="viewerCloseBtn" type="button" aria-label="Close Viewer">✕</button>
+      </div>
+
+      <div class="viewer-stage neu-inset">
+        <button class="viewer-nav prev neu-raised-sm" id="viewerPrevBtn" type="button" aria-label="Previous page">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="viewer-canvas" id="viewerCanvas">
+          <img id="viewerImg" src="" alt="Question paper page preview" />
+          <iframe id="viewerIframe" class="viewer-iframe hidden" title="Google Drive Paper Preview" allow="autoplay"></iframe>
+        </div>
+        <button class="viewer-nav next neu-raised-sm" id="viewerNextBtn" type="button" aria-label="Next page">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="viewer-thumbs" id="viewerThumbs"></div>
+
+      <div class="viewer-controls">
+        <div class="control-group" id="viewerImageControls">
+          <button class="btn btn-soft btn-sm" id="zoomOutBtn" type="button">− Zoom</button>
+          <span class="zoom-readout neu-inset-sm" id="zoomReadout">100%</span>
+          <button class="btn btn-soft btn-sm" id="zoomInBtn" type="button">+ Zoom</button>
+          <button class="btn btn-yellow btn-sm" id="rotateBtn" type="button">↻ Rotate</button>
+        </div>
+        <div class="control-group">
+          <button class="btn btn-soft btn-sm hidden" id="viewerOpenDriveBtn" type="button">↗ Open in Drive</button>
+          <button class="btn btn-soft btn-sm" id="viewerDownloadPageBtn" type="button">⬇ Page JPG</button>
+          <button class="btn btn-primary btn-sm" id="viewerDownloadPdfBtn" type="button">📑 Full PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UPLOAD QUESTION PAPER ==================== -->
+  <div class="modal-backdrop hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-card neu-raised">
+      <div class="modal-header">
+        <div>
+          <h2 id="uploadModalTitle">Upload IGU Question Paper</h2>
+          <p class="muted small" id="uploadModeHint">Paper submit hone ke baad Admin approval ke liye jayega.</p>
+        </div>
+        <button class="icon-btn neu-raised-sm" id="uploadCloseBtn" type="button" aria-label="Close Upload Modal">✕</button>
+      </div>
+
+      <form id="uploadForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="uploadCourse">UG Course *</label>
+            <select id="uploadCourse" class="neu-inset" required></select>
+          </div>
+          <div class="form-field">
+            <label for="uploadStream">Class / Stream *</label>
+            <select id="uploadStream" class="neu-inset" required></select>
+          </div>
+          <div class="form-field">
+            <label for="uploadCategory">Subject Category *</label>
+            <select id="uploadCategory" class="neu-inset" required>
+              <option value="Major">Major (Core Discipline)</option>
+              <option value="Minor">Minor / Vocational</option>
+              <option value="MDC/SEC/AEC/VAC">MDC / SEC / AEC / VAC</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="uploadSemester">Semester *</label>
+            <select id="uploadSemester" class="neu-inset" required></select>
+          </div>
+          <div class="form-field full-span">
+            <div class="label-row">
+              <label for="uploadSubject">Subject *</label>
+              <button class="link-btn small" id="toggleNewSubjectBtn" type="button">+ Add New Subject</button>
+            </div>
+            <select id="uploadSubject" class="neu-inset" required></select>
+            <div class="new-subject-box neu-inset-sm hidden" id="newSubjectBox">
+              <input type="text" id="newSubjectName" class="neu-inset" placeholder="Subject Name (e.g. Nuclear Physics)" />
+              <input type="text" id="newSubjectCode" class="neu-inset" placeholder="Code (e.g. PHY-MJ-401)" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="uploadYear">Exam Year *</label>
+            <select id="uploadYear" class="neu-inset" required></select>
+          </div>
+          <div class="form-field">
+            <label for="uploaderName">Your Name (Optional)</label>
+            <input type="text" id="uploaderName" class="neu-inset" placeholder="e.g. Aman Yadav" maxlength="40" />
+          </div>
+          <div class="form-field full-span">
+            <label>Exam Type *</label>
+            <div class="segmented-group" id="uploadTypeGroup">
+              <button class="seg-btn active" type="button" data-type="Main">Main Exam</button>
+              <button class="seg-btn" type="button" data-type="Mid-Sem">Mid-Sem</button>
+              <button class="seg-btn" type="button" data-type="Re-appear">Re-appear / Back</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Question Paper Source (Google Drive Storage)</label>
+          <div class="modal-tabs neu-inset-sm" style="margin-bottom:10px">
+            <button class="modal-tab active" type="button" data-upload-mode="drive-link">🔗 Google Drive Link</button>
+            <button class="modal-tab" type="button" data-upload-mode="drive-direct">📤 Direct Upload to Drive</button>
+          </div>
+
+          <!-- Mode A: Paste Google Drive Link (works immediately with zero setup!) -->
+          <div id="uploadModeLinkPane">
+            <div class="drive-link-add-row">
+              <input type="text" id="driveLinkInput" class="neu-inset" placeholder="Paste Google Drive link (https://drive.google.com/file/d/.../view)" />
+              <button class="btn btn-primary btn-sm" id="addDriveLinkBtn" type="button">+ Add Link</button>
+            </div>
+            <p class="muted small" style="margin-top:6px">Google Drive file ka access <strong>"Anyone with the link → Viewer"</strong> rakhein. Multiple pages/PDF links add kar sakte hain.</p>
+            <div class="drive-link-list" id="driveLinkList"></div>
+          </div>
+
+          <!-- Mode B: Direct File Upload into College's Google Drive via Apps Script -->
+          <div id="uploadModeDirectPane" class="hidden">
+            <p class="drive-status-note small" id="driveDirectStatus"></p>
+            <div class="dropzone neu-inset" id="dropzone" tabindex="0" role="button" aria-label="Click or drag and drop paper images or PDF">
+              <input type="file" id="paperFileInput" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden />
+              <div class="dropzone-icon neu-raised-sm" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <strong>Drag &amp; drop paper Photos ya PDF</strong>
+              <span class="muted small">JPG, PNG, WEBP, ya PDF — seedha college ke Google Drive mein upload hoga</span>
+            </div>
+            <div class="preview-strip" id="uploadPreviewStrip"></div>
+          </div>
+        </div>
+
+        <p class="form-error hidden" id="uploadError" role="alert"></p>
+
+        <div class="modal-actions">
+          <button class="btn btn-soft" id="uploadCancelBtn" type="button">Cancel</button>
+          <button class="btn btn-red" id="uploadSubmitBtn" type="submit">
+            <span>Submit Paper</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GENERIC ADD / EDIT ENTITY (COURSE / STREAM / SUBJECT) ==================== -->
+  <div class="modal-backdrop hidden" id="entityModal" role="dialog" aria-modal="true" aria-labelledby="entityModalTitle">
+    <div class="modal-card neu-raised" style="width:min(540px,100%)">
+      <div class="modal-header">
+        <div>
+          <h2 id="entityModalTitle">Add Item</h2>
+          <p class="muted small" id="entityModalHint">Admin approval ke baad portal par live dikhega.</p>
+        </div>
+        <button class="icon-btn neu-raised-sm" id="entityCloseBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="entityForm" novalidate>
+        <div class="form-grid" id="entityFormFields"></div>
+        <p class="form-error hidden" id="entityError" role="alert"></p>
+        <div class="modal-actions">
+          <button class="btn btn-soft" id="entityCancelBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" id="entitySubmitBtn" type="submit">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DELETE REQUEST CONFIRMATION ==================== -->
+  <div class="modal-backdrop hidden" id="deleteReqModal" role="dialog" aria-modal="true" aria-labelledby="deleteReqTitle">
+    <div class="modal-card neu-raised" style="width:min(480px,100%)">
+      <div class="modal-header">
+        <div>
+          <h2 id="deleteReqTitle">Delete Request</h2>
+          <p class="muted small" id="deleteReqSubtitle">Ye request Admin approval ke liye jayegi.</p>
+        </div>
+        <button class="icon-btn neu-raised-sm" id="deleteReqCloseBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="deleteReqForm" novalidate>
+        <div class="form-field">
+          <label for="deleteReqBy">Your Name (Optional)</label>
+          <input type="text" id="deleteReqBy" class="neu-inset" placeholder="e.g. Rohit Kumar" maxlength="40" />
+        </div>
+        <div class="form-field" style="margin-top:12px">
+          <label for="deleteReqReason">Delete karne ka reason *</label>
+          <textarea id="deleteReqReason" class="neu-inset" rows="3" placeholder="e.g. Duplicate course / galat subject name / outdated syllabus..." required></textarea>
+        </div>
+        <p class="form-error hidden" id="deleteReqError" role="alert"></p>
+        <div class="modal-actions">
+          <button class="btn btn-soft" id="deleteReqCancelBtn" type="button">Cancel</button>
+          <button class="btn btn-red" id="deleteReqSubmitBtn" type="submit">Send Delete Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN SECTION (LOGIN + CONTACT US + FULL PANEL) ==================== -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card neu-raised admin-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="adminModalTitle">Admin Section</h2>
+          <p class="muted small" id="adminModalSubtitle">Sirf 3 authorized Admins ke liye login • Ya Contact Us se message bhejein</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="btn btn-danger btn-sm hidden" id="adminLogoutBtn" type="button">Logout</button>
+          <button class="icon-btn neu-raised-sm" id="adminCloseBtn" type="button" aria-label="Close Admin Section">✕</button>
+        </div>
+      </div>
+
+      <!-- PUBLIC VIEW (Logged Out): Login & Contact Us Tabs -->
+      <div id="adminPublicView">
+        <div class="modal-tabs neu-inset-sm">
+          <button class="modal-tab active" type="button" data-pub-tab="login">🔐 Admin Login</button>
+          <button class="modal-tab" type="button" data-pub-tab="contact">📩 Contact Us</button>
+        </div>
+
+        <!-- Login Form (NO signup / NO create new admin option!) -->
+        <div id="pubTabLogin" class="modal-tab-pane">
+          <div class="info-banner neu-inset-sm">
+            <span class="tag tag-red">3 Authorized Admins Only</span>
+            <p class="small muted">Naya admin account banane ka option band hai. Sirf assigned Login ID aur Password se login karein.</p>
+          </div>
+          <form id="adminLoginForm" novalidate style="margin-top:14px">
+            <div class="form-field">
+              <label for="adminLoginId" id="adminLoginIdLabel">Admin Email / Login ID</label>
+              <input type="text" id="adminLoginId" class="neu-inset" placeholder="Enter your Admin Email or ID" autocomplete="username" required />
+            </div>
+            <div class="form-field" style="margin-top:12px">
+              <label for="adminLoginPass">Password</label>
+              <input type="password" id="adminLoginPass" class="neu-inset" placeholder="Enter your Password" autocomplete="current-password" required />
+            </div>
+            <p class="form-error hidden" id="adminLoginError" role="alert"></p>
+            <div class="modal-actions">
+              <button class="btn btn-primary" type="submit">🔓 Login as Admin</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact Us Tab -->
+        <div id="pubTabContact" class="modal-tab-pane hidden">
+          <div class="contact-cards">
+            <div class="contact-info-box neu-raised-sm">
+              <strong>📧 Email</strong>
+              <span id="contactEmailText" class="small muted">admin@igupaperhub.edu.in</span>
+            </div>
+            <div class="contact-info-box neu-raised-sm">
+              <strong>📱 Phone / WhatsApp</strong>
+              <span id="contactPhoneText" class="small muted">+91 98765-43210</span>
+            </div>
+            <div class="contact-info-box neu-raised-sm">
+              <strong>⏰ Support Hours</strong>
+              <span id="contactHoursText" class="small muted">Mon–Sat, 9 AM – 6 PM</span>
+            </div>
+          </div>
+
+          <form id="contactForm" novalidate style="margin-top:14px">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="contactName">Your Name *</label>
+                <input type="text" id="contactName" class="neu-inset" placeholder="e.g. Neha Sharma" required />
+              </div>
+              <div class="form-field">
+                <label for="contactCourseInfo">Course / Phone or Email *</label>
+                <input type="text" id="contactCourseInfo" class="neu-inset" placeholder="e.g. B.Sc Phy Sc. / 98xxxx" required />
+              </div>
+              <div class="form-field full-span">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" class="neu-inset" rows="3" placeholder="Apni problem, paper request, ya suggestion likhein..." required></textarea>
+              </div>
+            </div>
+            <p class="form-error hidden" id="contactError" role="alert"></p>
+            <div class="modal-actions">
+              <button class="btn btn-primary" type="submit">📨 Send Message to Admin</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- AUTHENTICATED VIEW (Logged In Admin) -->
+      <div id="adminDashView" class="hidden">
+        <div class="admin-welcome neu-inset-sm">
+          <div>
+            <strong id="adminWelcomeName">Logged in as Admin</strong>
+            <p class="small muted">Aap koi bhi request approve/reject kar sakte hain aur live data edit/delete kar sakte hain.</p>
+          </div>
+          <span class="tag tag-success" title="Approval mode hamesha ON rehta hai">🔒 Approval Always ON</span>
+        </div>
+
+        <div class="modal-tabs neu-inset-sm" style="margin-top:12px">
+          <button class="modal-tab active" type="button" data-adm-tab="requests">
+            ⏳ Requests <span class="tab-count hidden" id="tabReqCount">0</span>
+          </button>
+          <button class="modal-tab" type="button" data-adm-tab="manage">🛠 Manage Data</button>
+          <button class="modal-tab" type="button" data-adm-tab="messages">
+            📩 Messages <span class="tab-count hidden" id="tabMsgCount">0</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Pending Requests Queue -->
+        <div id="admTabRequests" class="modal-tab-pane">
+          <div class="pending-list" id="pendingList"></div>
+        </div>
+
+        <!-- Tab 2: Manage / Edit / Delete Live Data -->
+        <div id="admTabManage" class="modal-tab-pane hidden">
+          <div class="manage-toolbar">
+            <div class="pill-group" id="manageScopePills">
+              <button class="filter-pill active" type="button" data-scope="courses">Courses</button>
+              <button class="filter-pill" type="button" data-scope="streams">Classes / Streams</button>
+              <button class="filter-pill" type="button" data-scope="subjects">Subjects</button>
+              <button class="filter-pill" type="button" data-scope="papers">Papers</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="manageAddNewBtn" type="button">+ Add New</button>
+          </div>
+          <div class="manage-list" id="manageList"></div>
+        </div>
+
+        <!-- Tab 3: Contact Messages Inbox -->
+        <div id="admTabMessages" class="modal-tab-pane hidden">
+          <div class="pending-list" id="messagesList"></div>
+        </div>
+
+        <p class="backend-note muted small" id="backendModeNote">
+          <strong>Backend Mode:</strong> Checking connection...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-service.js"></script>
+  <script src="google-drive-config.js"></script>
+  <script src="google-drive-service.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
