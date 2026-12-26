@@ -1,5 +1,5 @@
 /* ============================================================
-   IGU PaperHub — Supabase Backend Service Layer
+   Campus PaperHub — Supabase Backend Service Layer
    Handles Auth (3 fixed admins), Postgres CRUD, Approval Queue,
    Contact Messages, and Storage image uploads.
    Gracefully reports isEnabled() = false when config is empty.
