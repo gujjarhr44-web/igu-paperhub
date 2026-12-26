@@ -1,11 +1,11 @@
 /**
  * ============================================================
- * IGU Meerpur UG PaperHub — Google Drive Direct Upload Script
+ * Campus PaperHub — Google Drive Direct Upload Script
  * Deploy this in script.google.com (under YOUR Google account):
  *   1. Open https://script.google.com -> New project
  *   2. Paste this entire code & save
  *   3. Set DEFAULT_FOLDER_ID below to your Google Drive folder ID
- *      (optional — if blank, files save in a folder named "IGU_PaperHub_Uploads")
+ *      (optional — if blank, files save in a folder named "Campus_PaperHub_Uploads")
  *   4. Deploy -> New deployment -> Type: Web app
  *      - Execute as: Me
  *      - Who has access: Anyone
@@ -13,8 +13,8 @@
  * ============================================================
  */
 
-const DEFAULT_FOLDER_ID = "1Cj5wU5qS1ZdHiZ7tBJm7uhLm2CNrYDSb"; // IGU_PaperHub_Uploads folder (already created!)
-const DEFAULT_FOLDER_NAME = "IGU_PaperHub_Uploads";
+const DEFAULT_FOLDER_ID = "1Cj5wU5qS1ZdHiZ7tBJm7uhLm2CNrYDSb"; // Existing Google Drive upload folder
+const DEFAULT_FOLDER_NAME = "Campus_PaperHub_Uploads";
 const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 const MAX_BYTES = 12 * 1024 * 1024; // 12 MB per file
 
@@ -35,7 +35,7 @@ function jsonResponse_(obj) {
 }
 
 function doGet() {
-  return jsonResponse_({ ok: true, service: "IGU PaperHub Google Drive Uploader" });
+  return jsonResponse_({ ok: true, service: "Campus PaperHub Google Drive Uploader" });
 }
 
 function doPost(e) {
@@ -58,7 +58,7 @@ function doPost(e) {
 
     const base64Data = String(body.data || "");
     const mimeType = String(body.mimeType || "image/jpeg");
-    const safeName = String(body.fileName || ("IGU_Paper_" + Date.now() + ".jpg"))
+    const safeName = String(body.fileName || ("Paper_" + Date.now() + ".jpg"))
       .replace(/[^a-zA-Z0-9._-]/g, "_");
 
     if (!base64Data) {
