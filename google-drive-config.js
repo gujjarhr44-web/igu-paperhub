@@ -5,6 +5,6 @@
    ============================================================ */
 
 window.GDRIVE_CONFIG = {
-  appsScriptUrl: "", // Paste deployed Google Apps Script Web App URL (.../exec) here
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbz2VUP8he0aINtGPa32qzrGUEUOF1cvJlgmN9OW0PFNI568hTvwan7dfsShE0axWzseHA/exec",
   folderId: "1Cj5wU5qS1ZdHiZ7tBJm7uhLm2CNrYDSb" // Upload folder ID in your Google Drive
 };
