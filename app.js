@@ -1,20 +1,19 @@
 /* ============================================================
-   IGU Meerpur UG PaperHub — Application Logic (v3)
+   Campus PaperHub — Application Logic
    Features:
    - Strictly 3 Fixed Admins (NO signup), full Add/Edit/Delete control
    - All Student Add/Delete requests (Course, Stream/Class, Subject, Paper)
      go through Admin Approval Queue
    - Contact Us form + Admin Messages Inbox
-   - Redesigned clean Step-1 Semester + Step-2 Category subject menu
-     (NO "All Sem" / NO "All Subjects" clutter!)
+   - Clean Step-1 Semester + Step-2 Category subject menu
    - Real sliding nav pill (Home / Courses / Admin) + Mobile bottom dock
-   - IndexedDB persistence (fresh DB v3) + Offline multi-page PDF export
+   - Direct Google Drive upload + Supabase Cloud DB + PDF export
    ============================================================ */
 
 (function () {
   "use strict";
 
-  const DB_NAME = "IGUPaperPortalDB_v4";
+  const DB_NAME = "CampusPaperHubDB_v1";
   const DB_VERSION = 1;
   const MAX_UPLOAD_PAGES = 15;
 
@@ -38,8 +37,6 @@
     subjectFilterYear: "all",
     subjectFilterType: "all",
     uploadImages: [],     // Direct upload queue: { name, mimeType, base64, dataUrl, isPdf }
-    uploadDriveLinks: [], // Drive link queue: parsed GoogleDriveService pages
-    uploadMode: "drive-link",
     uploadExamType: "Main",
     addingNewSubject: false,
     entityModalCtx: null, // { mode: 'add'|'edit', kind: 'course'|'stream'|'subject', item?, prefill? }
@@ -186,7 +183,7 @@
 
   async function downloadPaperAsPdf(paper) {
     const sub = getSubject(paper.subjectId);
-    const filename = `IGU_${sub ? sub.code : "PAPER"}_${paper.year}_${paper.type}.pdf`;
+    const filename = `${sub ? sub.code : "PAPER"}_${paper.year}_${paper.type}.pdf`;
     showToast("PDF ready ho raha hai...", "info");
     try {
       const encoder = new TextEncoder(), chunks = [], offsets = [0];
@@ -234,7 +231,7 @@
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem("igu_paperhub_theme", theme); } catch (_) {}
+    try { localStorage.setItem("campus_paperhub_theme", theme); } catch (_) {}
   }
 
   function updatePendingBadges() {
@@ -1106,68 +1103,23 @@
     $("toggleNewSubjectBtn").textContent = flag ? "Use Existing Subject" : "+ Add New Subject";
   }
 
-  function switchUploadMode(mode) {
-    state.uploadMode = mode;
-    document.querySelectorAll("[data-upload-mode]").forEach((b) => b.classList.toggle("active", b.dataset.uploadMode === mode));
-    $("uploadModeLinkPane").classList.toggle("hidden", mode !== "drive-link");
-    $("uploadModeDirectPane").classList.toggle("hidden", mode !== "drive-direct");
+  function updateDriveDirectStatus() {
     const statusEl = $("driveDirectStatus");
+    if (!statusEl) return;
     if (gd().isDirectUploadConfigured()) {
       statusEl.className = "drive-status-note small";
-      statusEl.innerHTML = "✅ <strong>Google Drive Direct Upload Active:</strong> Files seedha college ke Google Drive folder mein upload hongi.";
+      statusEl.innerHTML = "✅ <strong>Google Drive Direct Upload Active:</strong> Selected photos/PDF seedha Google Drive mein upload hongi.";
     } else {
       statusEl.className = "drive-status-note warn small";
-      statusEl.innerHTML = "⚠️ Direct Upload activate karne ke liye <code>GOOGLE_DRIVE_SETUP.md</code> follow karke <code>google-drive-config.js</code> mein Apps Script URL daalein. Tab tak <strong>Google Drive Link</strong> tab turant kaam karega!";
+      statusEl.innerHTML = "⚠️ Direct Upload activate karne ke liye <code>GOOGLE_DRIVE_SETUP.md</code> follow karke <code>google-drive-config.js</code> mein Apps Script Web App URL daalein.";
     }
-  }
-
-  function renderDriveLinkList() {
-    const list = $("driveLinkList");
-    if (!state.uploadDriveLinks.length) {
-      list.innerHTML = "";
-      return;
-    }
-    list.innerHTML = state.uploadDriveLinks.map((pg, i) => `
-      <div class="drive-link-item neu-raised-sm">
-        <div class="drive-link-item-info">
-          <strong>Page ${i + 1}: ${escapeHtml(pg.name)}</strong>
-          <small>Drive ID: ${escapeHtml(pg.driveFileId)}</small>
-        </div>
-        <div style="display:flex;gap:6px">
-          <a class="btn btn-soft btn-sm" href="${escapeHtml(pg.viewUrl)}" target="_blank" rel="noopener">Preview</a>
-          <button class="btn btn-danger btn-sm" type="button" data-rm-dlink="${i}">✕</button>
-        </div>
-      </div>
-    `).join("");
-    list.querySelectorAll("[data-rm-dlink]").forEach((b) => b.addEventListener("click", () => {
-      state.uploadDriveLinks.splice(Number(b.dataset.rmDlink), 1);
-      renderDriveLinkList();
-    }));
-  }
-
-  function handleAddDriveLink() {
-    const input = $("driveLinkInput");
-    const raw = input.value.trim();
-    if (!raw) return;
-    const parsed = gd().parseDriveLink(raw, `Paper Page ${state.uploadDriveLinks.length + 1}`);
-    if (!parsed) {
-      $("uploadError").textContent = "Valid Google Drive share link paste karein (e.g. https://drive.google.com/file/d/FILE_ID/view).";
-      $("uploadError").classList.remove("hidden");
-      return;
-    }
-    $("uploadError").classList.add("hidden");
-    state.uploadDriveLinks.push(parsed);
-    input.value = "";
-    renderDriveLinkList();
-    showToast("Google Drive link add ho gaya!", "success");
   }
 
   function openUploadModal(prefill = {}) {
     if (!state.courses.length) { showToast("Pehle ek course add karein.", "warning"); return; }
     state.uploadImages = [];
-    state.uploadDriveLinks = [];
     state.uploadExamType = "Main";
-    $("uploadError").classList.add("hidden"); $("uploaderName").value = ""; $("newSubjectName").value = ""; $("newSubjectCode").value = ""; $("paperFileInput").value = ""; $("driveLinkInput").value = "";
+    $("uploadError").classList.add("hidden"); $("uploaderName").value = ""; $("newSubjectName").value = ""; $("newSubjectCode").value = ""; $("paperFileInput").value = "";
     setAddingNewSubject(false);
 
     const courseId = prefill.courseId || state.route.courseId || state.courses[0].id;
@@ -1188,9 +1140,8 @@
       ? "Admin Mode: Submit karte hi paper Google Drive se live dikhega."
       : "Approval Mode hamesha ON hai: Admin approval ke baad hi paper live hoga.";
 
-    switchUploadMode(gd().isDirectUploadConfigured() ? "drive-direct" : "drive-link");
+    updateDriveDirectStatus();
     renderUploadPreviews();
-    renderDriveLinkList();
     $("uploadModal").classList.remove("hidden"); document.body.style.overflow = "hidden";
   }
   function closeUploadModal() { $("uploadModal").classList.add("hidden"); document.body.style.overflow = ""; }
@@ -1253,42 +1204,26 @@
       subjectId = newSubjectPayload.id;
     }
 
-    // If user typed a Drive link but forgot to click "+ Add Link", parse it automatically
-    if (state.uploadMode === "drive-link" && $("driveLinkInput").value.trim()) {
-      const auto = gd().parseDriveLink($("driveLinkInput").value.trim(), `Paper Page ${state.uploadDriveLinks.length + 1}`);
-      if (!auto) { errEl.textContent = "Valid Google Drive share link paste karein."; errEl.classList.remove("hidden"); return; }
-      state.uploadDriveLinks.push(auto);
-      $("driveLinkInput").value = "";
-    }
-
-    const usingLinks = state.uploadMode === "drive-link";
-    if (usingLinks && !state.uploadDriveLinks.length) {
-      errEl.textContent = "Kam se kam 1 Google Drive link add karein."; errEl.classList.remove("hidden"); return;
-    }
-    if (!usingLinks && !state.uploadImages.length) {
+    if (!state.uploadImages.length) {
       errEl.textContent = "Kam se kam 1 paper photo ya PDF select karein."; errEl.classList.remove("hidden"); return;
     }
 
     const submitBtn = $("uploadSubmitBtn");
     submitBtn.disabled = true;
     const origText = submitBtn.innerHTML;
-    submitBtn.innerHTML = usingLinks ? "<span>Submitting...</span>" : "<span>Uploading to Drive...</span>";
+    submitBtn.innerHTML = "<span>Uploading to Drive...</span>";
 
     try {
       const paperId = `paper-${Date.now()}`;
-      let pagesToSave = [];
+      const pagesToSave = [];
 
-      if (usingLinks) {
-        pagesToSave = state.uploadDriveLinks.map((pg, i) => ({ ...pg, name: pg.name || `Drive Page ${i + 1}` }));
-      } else {
-        if (!gd().isDirectUploadConfigured()) {
-          throw new Error("Direct Google Drive upload abhi setup nahi hua hai. 'google-drive-config.js' mein Apps Script URL daalein (see GOOGLE_DRIVE_SETUP.md) ya 'Google Drive Link' tab use karein.");
-        }
-        for (let i = 0; i < state.uploadImages.length; i++) {
-          submitBtn.innerHTML = `<span>Uploading ${i + 1}/${state.uploadImages.length} to Drive...</span>`;
-          const uploaded = await gd().uploadFileToDrive(state.uploadImages[i]);
-          pagesToSave.push(uploaded);
-        }
+      if (!gd().isDirectUploadConfigured()) {
+        throw new Error("Direct Google Drive upload abhi setup nahi hua hai. google-drive-config.js mein Apps Script Web App URL daalein (see GOOGLE_DRIVE_SETUP.md).");
+      }
+      for (let i = 0; i < state.uploadImages.length; i++) {
+        submitBtn.innerHTML = `<span>Uploading ${i + 1}/${state.uploadImages.length} to Drive...</span>`;
+        const uploaded = await gd().uploadFileToDrive(state.uploadImages[i]);
+        pagesToSave.push(uploaded);
       }
 
       const needsApproval = !isAdmin();
@@ -1388,7 +1323,7 @@
 
     if (useCloud()) {
       try {
-        // Allow admins to type either short ID ("Gautam", "Hemant", "Prince") OR full email
+        // Allow admins to log in using either their Username OR full email
         const alias = (window.FIXED_ADMINS || []).find(
           (a) => a.id.toLowerCase() === rawId.toLowerCase()
         );
@@ -1728,11 +1663,6 @@
     dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); handleSelectedFiles(e.dataTransfer.files); });
     fi.addEventListener("change", (e) => { handleSelectedFiles(e.target.files); fi.value = ""; });
     $("uploadForm").addEventListener("submit", handleUploadSubmit);
-    document.querySelectorAll("[data-upload-mode]").forEach((b) => b.addEventListener("click", () => switchUploadMode(b.dataset.uploadMode)));
-    $("addDriveLinkBtn").addEventListener("click", handleAddDriveLink);
-    $("driveLinkInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); handleAddDriveLink(); }
-    });
 
     // Viewer
     $("viewerCloseBtn").addEventListener("click", closeViewer);
@@ -1745,7 +1675,7 @@
     $("viewerDownloadPageBtn").addEventListener("click", () => {
       const { paper, pageIndex } = state.viewer; if (!paper) return;
       const sub = getSubject(paper.subjectId);
-      triggerDownload(paper.pages[pageIndex].dataUrl, `IGU_${sub ? sub.code : "PAPER"}_${paper.year}_page${pageIndex + 1}.jpg`);
+      triggerDownload(paper.pages[pageIndex].dataUrl, `${sub ? sub.code : "PAPER"}_${paper.year}_page${pageIndex + 1}.jpg`);
       showToast("Page downloaded!", "success");
     });
     $("viewerDownloadPdfBtn").addEventListener("click", () => {
@@ -1786,18 +1716,18 @@
     window.addEventListener("resize", () => setActiveNavTab(state.activeNavTab));
   }
 
-  // ---------------- Boot (Seed initial IGU data once) ----------------
+  // ---------------- Boot (Seed initial catalog data once) ----------------
   async function init() {
     $("collegeNameNav").textContent = window.COLLEGE_CONFIG.collegeName;
     $("collegeTagNav").textContent = window.COLLEGE_CONFIG.tagline;
     $("footerCollegeName").textContent = window.COLLEGE_CONFIG.fullName;
 
-    try { const t = localStorage.getItem("igu_paperhub_theme"); if (t === "dark" || t === "light") applyTheme(t); } catch (_) {}
+    try { const t = localStorage.getItem("campus_paperhub_theme"); if (t === "dark" || t === "light") applyTheme(t); } catch (_) {}
 
     if (useCloud()) {
       try {
-        $("adminLoginIdLabel").textContent = "Admin ID ya Email (Supabase Auth)";
-        $("adminLoginId").placeholder = "Gautam / Hemant / Prince ya email";
+        $("adminLoginIdLabel").textContent = "Username";
+        $("adminLoginId").placeholder = "Enter your Username";
         $("adminLoginId").type = "text";
         $("backendModeNote").innerHTML = "<strong>Cloud Backend LIVE (Supabase + Google Drive):</strong> Approve karte hi data Postgres mein save hota hai aur sabhi students ko live dikhta hai.";
 
