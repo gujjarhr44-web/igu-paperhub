@@ -1,5 +1,5 @@
 -- ============================================================
--- IGU Meerpur UG PaperHub — Supabase Postgres Schema + RLS
+-- Campus PaperHub — Supabase Postgres Schema + RLS
 -- Security & Best Practices:
 --   - RLS enabled on EVERY table in public schema
 --   - Explicit GRANTs for anon/authenticated (2026 Data API rule)
@@ -28,7 +28,7 @@ declare
 begin
   select count(*) into admin_count from public.admin_users;
   if admin_count >= 3 then
-    raise exception 'Maximum of 3 authorized admins allowed for IGU PaperHub.';
+    raise exception 'Maximum of 3 authorized admins allowed for Campus PaperHub.';
   end if;
   return new;
 end;
