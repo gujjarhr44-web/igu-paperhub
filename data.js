@@ -1,18 +1,18 @@
 /* ============================================================
-   IGU Meerpur (Rewari) — UG Programmes (NEP 2020) Data
+   Campus PaperHub — UG Programmes Data
    + Strictly 3 Authorized Admins Config + Contact Us Details
    ============================================================ */
 
 window.COLLEGE_CONFIG = {
-  collegeName: "IGU UG PaperHub",
-  fullName: "Indira Gandhi University, Meerpur (Rewari)",
-  tagline: "Meerpur, Rewari • NEP 2020",
+  collegeName: "Campus PaperHub",
+  fullName: "Campus PaperHub — UG Archive",
+  tagline: "UG Question Paper Portal",
   examYears: [2025, 2024, 2023, 2022, 2021],
   examTypes: ["Main", "Mid-Sem", "Re-appear"],
   subjectCategories: ["Major", "Minor", "MDC/SEC/AEC/VAC"],
   defaultRequireApproval: true,
   contact: {
-    email: "admin@igupaperhub.edu.in",
+    email: "admin@campuspaperhub.in",
     phone: "+91 98765-43210",
     hours: "Mon–Sat, 9 AM – 6 PM"
   }
@@ -110,12 +110,12 @@ window.INITIAL_STREAMS = [
   },
   {
     id: "bca-core", courseId: "bca", name: "Computer Applications", icon: "🖥️", accent: "blue", semesters: 6,
-    description: "IGU BCA NEP Core, Minor & Skill Enhancement Computer Papers",
+    description: "BCA Core, Minor & Skill Enhancement Computer Papers",
     highlights: ["C / OOP", "Data Structures", "DBMS", "Web Design"]
   },
   {
     id: "bba-core", courseId: "bba", name: "Business Management", icon: "📈", accent: "yellow", semesters: 6,
-    description: "IGU BBA NEP Core Management, Minor & Skill Papers",
+    description: "BBA Core Management, Minor & Skill Papers",
     highlights: ["Management", "Marketing", "HRM", "Accounting"]
   }
 ];
@@ -204,7 +204,7 @@ window.INITIAL_SUBJECTS = [
   { id: "bba-sec-1", courseId: "bba", streamId: "bba-core", category: "MDC/SEC/AEC/VAC", semester: 2, name: "Entrepreneurship Development (SEC)", code: "SEC-BBA-201" }
 ];
 
-/* Sample IGU Question Paper Image Generator */
+/* Sample Question Paper Image Generator */
 (function () {
   function generatePaperPageImage(opts) {
     const W = 720, H = 1000;
@@ -230,7 +230,7 @@ window.INITIAL_SUBJECTS = [
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#1e3a8a"; ctx.font = "700 21px Georgia, serif";
-    ctx.fillText("INDIRA GANDHI UNIVERSITY, MEERPUR (REWARI)", W / 2, 100);
+    ctx.fillText("CAMPUS PAPERHUB — UG ARCHIVE", W / 2, 100);
     ctx.font = "600 15px 'Segoe UI', Arial, sans-serif"; ctx.fillStyle = "#374151";
     ctx.fillText(`${opts.courseName} (${opts.streamName}) — Semester ${opts.semester} • ${opts.year}`, W / 2, 130);
     ctx.font = "700 19px Georgia, serif"; ctx.fillStyle = "#111827";
@@ -247,7 +247,7 @@ window.INITIAL_SUBJECTS = [
     ctx.beginPath(); ctx.moveTo(46, 250); ctx.lineTo(W - 46, 250); ctx.stroke();
 
     ctx.textAlign = "left"; ctx.font = "italic 13px Georgia, serif"; ctx.fillStyle = "#4b5563";
-    ctx.fillText("Note: Attempt all questions as per IGU NEP 2020 examination pattern.", 48, 280);
+    ctx.fillText("Note: Attempt all questions as per examination pattern.", 48, 280);
 
     let y = 326;
     ctx.font = "700 16px Georgia, serif"; ctx.fillStyle = "#1e3a8a"; ctx.textAlign = "center";
@@ -272,7 +272,7 @@ window.INITIAL_SUBJECTS = [
 
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-0.45);
     ctx.font = "700 44px 'Segoe UI', Arial, sans-serif"; ctx.fillStyle = "rgba(37, 99, 235, 0.05)";
-    ctx.textAlign = "center"; ctx.fillText("IGU SAMPLE PYQ", 0, 0); ctx.restore();
+    ctx.textAlign = "center"; ctx.fillText("SAMPLE PYQ", 0, 0); ctx.restore();
 
     ctx.textAlign = "center"; ctx.font = "600 13px 'Segoe UI', Arial, sans-serif"; ctx.fillStyle = "#6b7280";
     ctx.fillText(`— Page ${opts.page} of ${opts.totalPages} —`, W / 2, H - 46);
@@ -282,7 +282,7 @@ window.INITIAL_SUBJECTS = [
   window.buildInitialSamplePapers = function () {
     const specs = [
       {
-        id: "igu-phy-mj-101-2024", courseId: "bsc", courseName: "B.Sc", streamId: "bsc-physical", streamName: "Physical Science",
+        id: "sample-phy-mj-101-2024", courseId: "bsc", courseName: "B.Sc", streamId: "bsc-physical", streamName: "Physical Science",
         semester: 1, subjectId: "phy-maj-1", subjectName: "Mechanics & Properties of Matter", subjectCode: "PHY-MJ-101",
         category: "Major", year: 2024, type: "Main", uploader: "Admin", createdAt: "2026-12-22T10:30:00Z",
         pages: [
@@ -291,31 +291,31 @@ window.INITIAL_SUBJECTS = [
         ]
       },
       {
-        id: "igu-ps-min-101-2024", courseId: "bsc", courseName: "B.Sc", streamId: "bsc-physical", streamName: "Physical Science",
+        id: "sample-ps-min-101-2024", courseId: "bsc", courseName: "B.Sc", streamId: "bsc-physical", streamName: "Physical Science",
         semester: 1, subjectId: "ps-min-1", subjectName: "Problem Solving using C", subjectCode: "CS-MN-101",
         category: "Minor", year: 2024, type: "Main", uploader: "Sahil (Student)", createdAt: "2026-12-21T09:15:00Z",
         pages: [{ sectionTitle: "MINOR ELECTIVE — C PROGRAMMING", marksLabel: "10 Marks", questions: ["Explain the structure of a C program and basic data types.", "Differentiate between while, do-while, and for loops.", "Write a C program to check if a number is prime.", "Explain call by value and call by reference with examples."] }]
       },
       {
-        id: "igu-bot-mj-101-2024", courseId: "bsc", courseName: "B.Sc", streamId: "bsc-life", streamName: "Life Science",
+        id: "sample-bot-mj-101-2024", courseId: "bsc", courseName: "B.Sc", streamId: "bsc-life", streamName: "Life Science",
         semester: 1, subjectId: "bot-maj-1", subjectName: "Plant Diversity & Lower Plants", subjectCode: "BOT-MJ-101",
         category: "Major", year: 2024, type: "Main", uploader: "Pooja (Student)", createdAt: "2026-12-20T14:10:00Z",
         pages: [{ sectionTitle: "SECTION — A & B (Algae, Fungi & Bryophytes)", marksLabel: "14 Marks", questions: ["Describe thallus organization and reproduction in Volvox.", "Give economic importance of fungi in medicine and agriculture.", "Compare life cycles of Riccia and Marchantia.", "Write short notes on Lichens and ecological significance."] }]
       },
       {
-        id: "igu-zoo-mj-101-2024", courseId: "bsc", courseName: "B.Sc", streamId: "bsc-life", streamName: "Life Science",
+        id: "sample-zoo-mj-101-2024", courseId: "bsc", courseName: "B.Sc", streamId: "bsc-life", streamName: "Life Science",
         semester: 1, subjectId: "zoo-maj-1", subjectName: "Animal Diversity — Non-Chordata", subjectCode: "ZOO-MJ-101",
         category: "Major", year: 2024, type: "Mid-Sem", uploader: "Admin", createdAt: "2026-12-19T12:00:00Z",
         pages: [{ sectionTitle: "MID-SEMESTER EXAM (Non-Chordata)", marksLabel: "5 Marks", questions: ["Explain the canal system in Sycon (Porifera).", "Describe polymorphism in Obelia with diagram.", "Discuss parasitic adaptations in Taenia solium.", "Write general characteristics of Phylum Arthropoda."] }]
       },
       {
-        id: "igu-ba-pol-101-2024", courseId: "ba", courseName: "B.A", streamId: "ba-social", streamName: "Social Sciences",
+        id: "sample-ba-pol-101-2024", courseId: "ba", courseName: "B.A", streamId: "ba-social", streamName: "Social Sciences",
         semester: 1, subjectId: "ba-pol-1", subjectName: "Indian Constitution", subjectCode: "POL-MJ-101",
         category: "Major", year: 2024, type: "Main", uploader: "Ritu (Student)", createdAt: "2026-12-18T11:30:00Z",
         pages: [{ sectionTitle: "SECTION — A (Indian Constitution)", marksLabel: "14 Marks", questions: ["Discuss salient features of the Indian Constitution.", "Explain Fundamental Rights under Part III.", "Compare DPSP with Fundamental Rights.", "Explain powers and functions of President of India."] }]
       },
       {
-        id: "igu-bca-301-2024", courseId: "bca", courseName: "BCA", streamId: "bca-core", streamName: "Computer Applications",
+        id: "sample-bca-301-2024", courseId: "bca", courseName: "BCA", streamId: "bca-core", streamName: "Computer Applications",
         semester: 3, subjectId: "bca-301", subjectName: "Data Structures", subjectCode: "BCA-MJ-301",
         category: "Major", year: 2024, type: "Main", uploader: "Admin", createdAt: "2026-12-17T15:40:00Z",
         pages: [{ sectionTitle: "SECTION — A (Stacks, Queues & Trees)", marksLabel: "14 Marks", questions: ["Explain linear and non-linear data structures.", "Convert A + (B * C - D) into postfix using stack.", "Write algorithm to insert a node in singly linked list.", "Construct BST from: 50, 30, 70, 20, 40, 60, 80."] }]
