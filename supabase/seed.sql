@@ -1,5 +1,5 @@
 -- ============================================================
--- IGU Meerpur UG PaperHub — Initial Seed Data (NEP 2020)
+-- Campus PaperHub — Initial Seed Data (6 Semesters)
 -- Safe to re-run (uses ON CONFLICT DO NOTHING)
 -- ============================================================
 
@@ -22,8 +22,8 @@ insert into public.streams (id, course_id, name, icon, accent, semesters, descri
   ('ba-humanities',  'ba',   'Humanities & Languages',    '🖋️', 'blue',   6, 'English, Hindi, Sanskrit, Defence Studies, Music & Journalism', array['English', 'Hindi', 'Sanskrit', 'Defence Studies']),
   ('bcom-general',   'bcom', 'B.Com (General / Hons.)',   '🧾', 'blue',   6, 'Core Accounting, Business Law, Income Tax, Corporate & Cost Accounting', array['Financial Acc.', 'Business Law', 'Income Tax', 'Corporate Acc.']),
   ('bcom-logistics', 'bcom', 'Logistics & SCM',           '🚚', 'yellow', 6, 'Supply Chain Management, Business Statistics, E-Commerce & Digital Marketing', array['Supply Chain', 'E-Commerce', 'Digital Mktg.']),
-  ('bca-core',       'bca',  'Computer Applications',     '🖥️', 'blue',   6, 'IGU BCA NEP Core, Minor & Skill Enhancement Computer Papers', array['C / OOP', 'Data Structures', 'DBMS', 'Web Design']),
-  ('bba-core',       'bba',  'Business Management',       '📈', 'yellow', 6, 'IGU BBA NEP Core Management, Minor & Skill Papers', array['Management', 'Marketing', 'HRM', 'Accounting'])
+  ('bca-core',       'bca',  'Computer Applications',     '🖥️', 'blue',   6, 'BCA Core, Minor & Skill Enhancement Computer Papers', array['C / OOP', 'Data Structures', 'DBMS', 'Web Design']),
+  ('bba-core',       'bba',  'Business Management',       '📈', 'yellow', 6, 'BBA Core Management, Minor & Skill Papers', array['Management', 'Marketing', 'HRM', 'Accounting'])
 on conflict (id) do nothing;
 
 insert into public.subjects (id, course_id, stream_id, category, semester, name, code) values
