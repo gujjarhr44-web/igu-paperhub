@@ -1,8 +1,7 @@
 /* ============================================================
-   IGU PaperHub — Google Drive Helper & Uploader Service
-   Supports:
-   1. Parsing ANY Google Drive share link -> preview/download/thumb URLs
-   2. Direct upload to College's own Google Drive via Apps Script Web App
+   Campus PaperHub — Google Drive Direct Upload Service
+   Uploads photos/PDFs straight into the configured Google Drive
+   folder via Google Apps Script Web App (no manual link pasting).
    ============================================================ */
 
 (function () {
@@ -42,12 +41,6 @@
     };
   }
 
-  function parseDriveLink(url, label) {
-    const id = extractDriveFileId(url);
-    if (!id) return null;
-    return buildDrivePage(id, label || "Google Drive File");
-  }
-
   function buildFallbackThumbSvg(label) {
     const safe = String(label || "Google Drive").replace(/[<>&"']/g, "");
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480">
@@ -70,11 +63,11 @@
 
   async function uploadFileToDrive(fileObj) {
     if (!isDirectUploadConfigured()) {
-      throw new Error("Google Drive direct upload URL configure nahi hai. google-drive-config.js mein Apps Script URL daalein ya 'Google Drive Link' tab use karein.");
+      throw new Error("Google Drive direct upload URL configure nahi hai. google-drive-config.js mein Apps Script Web App URL daalein.");
     }
     // Note: Content-Type 'text/plain' avoids CORS preflight on Google Apps Script web apps
     const payload = {
-      fileName: fileObj.name || `IGU_Paper_${Date.now()}.jpg`,
+      fileName: fileObj.name || `Paper_${Date.now()}.jpg`,
       mimeType: fileObj.mimeType || "image/jpeg",
       data: fileObj.base64,
       folderId: cfg.folderId || ""
@@ -110,7 +103,6 @@
     isDirectUploadConfigured,
     extractDriveFileId,
     buildDrivePage,
-    parseDriveLink,
     buildFallbackThumbSvg,
     uploadFileToDrive,
     deleteFileFromDrive
